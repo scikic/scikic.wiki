@@ -10,25 +10,25 @@ Interface
 - Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [1st September] [done, check with Neil]
 - Add CitizemMe logo (if they want to, ask them) [skip for now]
 - Tag questions to show if they're providing new data or useful for generating insights [skip for now]
-- I find this question offensive/don't want to answer [1st September]
+- I find this question offensive/don't want to answer [done]
 
 Account
 - Move control of data to top of account page, and make it clear it's a choice. [2nd September]
-- Use facebook account to id user [1st September]
+- Use facebook account to id user [done, needs testing more]
 
 Questions and Insights
 - Remove personality questions? [skip]
 - Ask about TV series [2nd September]
-- What car do you drive [1st September]
-- Add household output [1st September]
-- How many cats do you have? [1st September]
-- How many guns do you own? [1st September]
+- What car do you drive [2nd September]
+- Add household output [done]
+- How many cats do you have? [done]
+- How many guns do you own? [done]
 - Add US names data [2nd September]
 - Add a genuine survey at the end of the discussion [skip]
 
 Other changes:
-- Ensure as much processing as possible happens pre-inference [1st September]
-- Fix felix's module [1st September]
+- Ensure as much processing as possible happens pre-inference [2nd September]
+- Fix felix's module [1st September, nearly fixed]
 - Index geonames database [DONE]
 - Add share button (connect up with facebook, may need new permissions!) [2nd September]
 - Page to explain how it works [8th September?]
