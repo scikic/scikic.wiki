@@ -1,47 +1,47 @@
 # To do list, not yet moved to issue queue
 
-Ethics
+Ethics [for Neil to handle]
 - Handled by Lawyer
 - Double check ethics: Do we need to go through an ethics committee?
 
 Interface
-- background: plain
-- make face b&w
-- Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?)
-- Add CitizemMe logo (if they want to, ask them)
-- Tag questions to show if they're providing new data or useful for generating insights
-- I find this question offensive/don't want to answer
+- background: plain [3rd September]
+- make face b&w [2nd September]
+- Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [1st September]
+- Add CitizemMe logo (if they want to, ask them) [skip for now]
+- Tag questions to show if they're providing new data or useful for generating insights [skip for now]
+- I find this question offensive/don't want to answer [1st September]
 
 Account
-- Move control of data to top of account page, and make it clear it's a choice.
-- Use facebook account to id user
+- Move control of data to top of account page, and make it clear it's a choice. [2nd September]
+- Use facebook account to id user [1st September]
 
 Questions and Insights
-- Remove personality questions?
-- Ask about TV series
-- What car do you drive
-- Add household output
-- How many cats do you have?
-- How many guns do you own?
-- Add US names data
-- Add a genuine survey at the end of the discussion
+- Remove personality questions? [skip]
+- Ask about TV series [2nd September]
+- What car do you drive [1st September]
+- Add household output [1st September]
+- How many cats do you have? [1st September]
+- How many guns do you own? [1st September]
+- Add US names data [2nd September]
+- Add a genuine survey at the end of the discussion [skip]
 
 Other changes:
-- Ensure as much processing as possible happens pre-inference
-- Fix felix's module
+- Ensure as much processing as possible happens pre-inference [1st September]
+- Fix felix's module [1st September]
 - Index geonames database [DONE]
-- Add share button (connect up with facebook, may need new permissions!)
-- Page to explain how it works
-- Build interface to add questions (and answers)
+- Add share button (connect up with facebook, may need new permissions!) [3rd September]
+- Page to explain how it works [8th September?]
+- Build interface to add questions (and answers) [unclear]
 
 Testing
-- Robust
-- Secure
-- Quick
+- Robust [3rd September]
+- Secure [7th September]
+- Quick [8th September]
 In particular:
- - US Census
+ - US Census [9th September]
 
-Scaleable [ask Morten]
+Scaleable [ask Morten] [1st-3rd September]
 
 Jokes about Scikic? Funny stuff?
 - "Oh sorry maybe you should go back to using google/etc"
