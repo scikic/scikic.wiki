@@ -6,8 +6,8 @@ Ethics [for Neil to handle]
 
 Interface
 - background: plain [3rd September]
-- make face b&w [2nd September]
-- Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [1st September]
+- make face b&w [2nd September] [done]
+- Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [1st September] [done, check with Neil]
 - Add CitizemMe logo (if they want to, ask them) [skip for now]
 - Tag questions to show if they're providing new data or useful for generating insights [skip for now]
 - I find this question offensive/don't want to answer [1st September]
@@ -30,9 +30,10 @@ Other changes:
 - Ensure as much processing as possible happens pre-inference [1st September]
 - Fix felix's module [1st September]
 - Index geonames database [DONE]
-- Add share button (connect up with facebook, may need new permissions!) [3rd September]
+- Add share button (connect up with facebook, may need new permissions!) [2nd September]
 - Page to explain how it works [8th September?]
 - Build interface to add questions (and answers) [unclear]
+- Mobile support [10th September]
 
 Testing
 - Robust [3rd September]
