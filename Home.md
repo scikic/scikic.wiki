@@ -24,6 +24,7 @@ Questions and Insights
 - How many cats do you have?
 - How many guns do you own?
 - Add US names data
+- Add a genuine survey at the end of the discussion
 
 Other changes:
 - Ensure as much processing as possible happens pre-inference
