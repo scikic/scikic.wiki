@@ -45,6 +45,8 @@ In particular:
 Scaleable [ask Morten] [1st-3rd September]
 Document API [2nd September]
 
+Add a method to return a list of references or citations
+
 Jokes about Scikic? Funny stuff?
 - "Oh sorry maybe you should go back to using google/etc"
 - "I believe you find sponge bob square pants irritating"
