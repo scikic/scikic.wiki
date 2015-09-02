@@ -6,7 +6,7 @@ Ethics [for Neil to handle]
 
 Interface
 - background: plain [3rd September]
-- make face b&w [2nd September] [done]
+- make face b&w [done]
 - Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [done, check with Neil]
 - Add CitizemMe logo (if they want to, ask them) [skip for now]
 - Tag questions to show if they're providing new data or useful for generating insights [skip for now]
@@ -18,22 +18,26 @@ Account
 
 Questions and Insights
 - Remove personality questions? [skip]
-- Ask about TV series [2nd September]
-- What car do you drive [2nd September]
+- Ask about TV series [3rd September]
+- What car do you drive [3rd September]
 - Add household output [done]
 - How many cats do you have? [done]
 - How many guns do you own? [done]
-- Add US names data [2nd September]
+- Add US names data [3rd September]
 - Add a genuine survey at the end of the discussion [skip]
 
 Other changes:
-- Ensure as much processing as possible happens pre-inference [2nd September]
+- Ensure as much processing as possible happens pre-inference [done]
 - Fix felix's module [done]
 - Index geonames database [DONE]
-- Add share button (connect up with facebook, may need new permissions!) [2nd September]
+- Add share button (connect up with facebook, may need new permissions!) [3rd September]
 - Page to explain how it works [8th September?]
 - Build interface to add questions (and answers) [unclear]
 - Mobile support [10th September]
+
+Provide Morten with new API documentation [done]
+Scaleable [ask Morten] [done]
+Start implementing AWS scalability tools [3rd September]
 
 Testing
 - Robust [3rd September]
@@ -42,7 +46,7 @@ Testing
 In particular:
  - US Census [9th September]
 
-Scaleable [ask Morten] [1st-3rd September]
+
 Document API [2nd September]
 
 Add a method to return a list of references or citations
