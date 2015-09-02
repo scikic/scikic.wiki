@@ -7,7 +7,7 @@ Ethics [for Neil to handle]
 Interface
 - background: plain [3rd September]
 - make face b&w [2nd September] [done]
-- Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [1st September] [done, check with Neil]
+- Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [done, check with Neil]
 - Add CitizemMe logo (if they want to, ask them) [skip for now]
 - Tag questions to show if they're providing new data or useful for generating insights [skip for now]
 - I find this question offensive/don't want to answer [done]
@@ -28,7 +28,7 @@ Questions and Insights
 
 Other changes:
 - Ensure as much processing as possible happens pre-inference [2nd September]
-- Fix felix's module [1st September, nearly fixed]
+- Fix felix's module [done]
 - Index geonames database [DONE]
 - Add share button (connect up with facebook, may need new permissions!) [2nd September]
 - Page to explain how it works [8th September?]
@@ -43,6 +43,7 @@ In particular:
  - US Census [9th September]
 
 Scaleable [ask Morten] [1st-3rd September]
+Document API [2nd September]
 
 Jokes about Scikic? Funny stuff?
 - "Oh sorry maybe you should go back to using google/etc"
