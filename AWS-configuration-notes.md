@@ -2,7 +2,7 @@
 
 During development I had one running instance (i-fe10d807), with a public IP address 54.77.57.28. On this instance ran both the scikic frontend and the inference engine (API).
 
-#Setting up image for the front end
+#Setting up image for the front end and inference API:
 
 1) Create instance
 - Ubuntu Server 14.04 LTS (HVM), SSD Volume Type - ami-47a23a30 (64 bit)
