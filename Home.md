@@ -1,3 +1,7 @@
+[[Purpose of the project]]
+[[AWS configuration notes]]
+[[To Do List]]
+
 # To do list, not yet moved to issue queue
 
 Ethics [for Neil to handle]
