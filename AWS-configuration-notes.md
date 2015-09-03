@@ -1,0 +1,138 @@
+#Introduction/History
+
+During development I had one running instance (i-fe10d807), with a public IP address 54.77.57.28. On this instance ran both the scikic frontend and the inference engine (API).
+
+#Setting up image for the front end
+
+1) Create instance
+- Ubuntu Server 14.04 LTS (HVM), SSD Volume Type - ami-47a23a30 (64 bit)
+- Change security group to "production front end" (! You can only change the security group at this stage !)
+- server type: t2.micro
+
+2) edit .ssh/config.
+
+3) run the install config_frontend script [todo]
+3) Copy all the files to (and create your) your public_html folder
+4) Setup apache to run python:
+
+sudo apt-get install apache2
+sudo a2enmod cgi
+sudo service apache2 restart
+
+add:
+<Directory /home/*/public_html>
+        Options ExecCGI
+        AddHandler cgi-script .cgi
+    </Directory>
+to /etc/apache2/sites-enabled/000-default.conf
+
+and in /etc/apache2/mods-enabled, run:
+sudo ln -s ../mods-available/userdir.load userdir.load
+sudo ln -s ../mods-available/userdir.conf userdir.conf
+sudo service apache2 restart
+
+5) Install anaconda
+wget https://3230d63b5fc54e62148e-c95ac804525aac4b6dba79b00b39d1d3.ssl.cf1.rackcdn.com/Anaconda-2.2.0-Linux-x86_64.sh
+sudo bash Anaconda-2.x.x-Linux-x86_64.sh
+
+6) adjust index.cgi so #! points at new anaconda python
+
+7) change permission of index.cgi (e.g. 755)
+
+8) Install various modules.
+conda install -c pymc pymc
+conda install -c https://conda.binstar.org/jjhelmus pyproj
+pip install overpy
+pip install pyshp
+sudo apt-get update
+sudo apt-get install libgeos-dev
+conda install geos
+conda install shapely
+
+9) Create a folder (outside webroot) for your scikic data. Alter config.py to point to it.
+
+10) Start setting up the databases etc.
+go to the webroot. Run:
+python setup.py
+
+11) Make database files and folder writable for apache:
+chmod 777 ~/scikic_data
+chmod 666 ~/scikic_data/*.db
+
+12) Setup ssh,
+$sudo a2enmod ssl
+$sudo a2ensite default-ssl
+$sudo service apache2 restart
+modified default-ssl.conf in /etc/apache2/sites-enabled, with:
+                        ##Mike's change to make cgi work for ssl
+                    <Directory /home/*/public_html>
+                        Options ExecCGI
+                        AddHandler cgi-script .cgi
+                    </Directory>
+inside the <VirtualHost> section.
+
+13) Run local freegeoip api:
+- start a screen session
+- su freegeoip (password: GTs05VqG1q!)
+- cd ~
+- ./freegeoip
+- detach
+- test: http://54.77.57.28:8080/
+
+##Suggestions
+
+MultiAZ for High Availability
+AWS RDS: AWS manage a relational database for me
+Don’t use Multi-Region
+Use Billing Alerts
+
+##Other configuration notes
+
+THIS BIT ALL FAILED AS I CAN'T SET UP THE MX RECORDS (NEIL REGISTERED THE DOMAIN)
+14) Configuring email so we can get the SSL certificate registered
+follow: https://help.ubuntu.com/community/Postfix
+15) Installed alpine
+sudo apt-get install alpine
+----
+
+We need to use http validation:
+https://support.comodo.com/index.php?/Default/Knowledgebase/Article/View/791/16/alternative-methods-of-domain-control-validation-dcv
+- contact namecheap support. They send a hash. Add this to scikic.org's root, and then they can validate and send the certificates etc.
+
+You'll get the certificates in an email, copy to /etc/ssl/... (as below):
+
+edit /etc/apache2/sites-enabled/default-ssl.conf
+There are three lines that need changing:
+                SSLCertificateFile      /etc/ssl/certs/ssl-cert-snakeoil.pem
+                SSLCertificateKeyFile /etc/ssl/private/ssl-cert-snakeoil.key
+                #SSLCertificateChainFile /etc/apache2/ssl.crt/server-ca.crt
+Need to become:
+                SSLCertificateFile /path/to/your_domain_name.crt
+                SSLCertificateKeyFile /path/to/your_private.key
+                SSLCertificateChainFile /path/to/DigiCertCA.crt
+hint, previously just used:
+                SSLCertificateFile      /etc/ssl/certs/ml_sheffield_ac_uk.crt
+                SSLCertificateKeyFile /etc/ssl/private/ml_sheffield_ac_uk.key
+so I now set them to:
+                SSLCertificateFile      /etc/ssl/certs/scikic_org.crt
+                SSLCertificateKeyFile /etc/ssl/private/scikic_org.key
+copying the files to the right places,
+then 
+
+apachectl configtest
+
+then
+apachectl stop
+apachectl start
+
+===========
+Setting up rewrite:
+sudo a2enmod rewrite
+
+Making it work with 
+#!/usr/bin/env python
+
+edit sudo nano /etc/apache2/envvars
+
+add the following to make apache use my anaconda install (change to point at where anaconda is...)
+export PATH=/home/ubuntu/anaconda/bin:$PATH
