@@ -9,9 +9,9 @@ During development I had one running instance (i-fe10d807), with a public IP add
 - Change security group to "production front end" (! You can only change the security group at this stage !)
 - server type: t2.micro
 
-2) edit .ssh/config.
+2) edit .ssh/config on local machine so you have access (via public key encryption)
+The following steps will eventually be achieved by running the install config_frontend script [todo]
 
-3) run the install config_frontend script [todo]
 3) Copy all the files to (and create your) your public_html folder
 4) Setup apache to run python:
 
@@ -31,13 +31,20 @@ sudo ln -s ../mods-available/userdir.load userdir.load
 sudo ln -s ../mods-available/userdir.conf userdir.conf
 sudo service apache2 restart
 
+4.5)
+to do subsitute:
+ DocumentRoot /var/www/html
+with
+ DocumentRoot /home/ubuntu/public_html
+
+
 5) Install anaconda
 wget https://3230d63b5fc54e62148e-c95ac804525aac4b6dba79b00b39d1d3.ssl.cf1.rackcdn.com/Anaconda-2.2.0-Linux-x86_64.sh
 sudo bash Anaconda-2.x.x-Linux-x86_64.sh
 
-6) adjust index.cgi so #! points at new anaconda python
+6) adjust index.cgi so #! points at new anaconda python [should be done now it points to #!/usr/bin/env python]
 
-7) change permission of index.cgi (e.g. 755)
+7) change permission of index.cgi (e.g. 755) [done in repo already]
 
 8) Install various modules.
 conda install -c pymc pymc
@@ -60,9 +67,9 @@ chmod 777 ~/scikic_data
 chmod 666 ~/scikic_data/*.db
 
 12) Setup ssh,
-$sudo a2enmod ssl
-$sudo a2ensite default-ssl
-$sudo service apache2 restart
+sudo a2enmod ssl
+sudo a2ensite default-ssl
+sudo service apache2 restart
 modified default-ssl.conf in /etc/apache2/sites-enabled, with:
                         ##Mike's change to make cgi work for ssl
                     <Directory /home/*/public_html>
@@ -70,6 +77,11 @@ modified default-ssl.conf in /etc/apache2/sites-enabled, with:
                         AddHandler cgi-script .cgi
                     </Directory>
 inside the <VirtualHost> section.
+
+Also changed:
+                SSLCertificateFile      /etc/ssl/certs/scikic_org.crt
+                SSLCertificateKeyFile /etc/ssl/private/scikic_org.key
+
 
 13) Run local freegeoip api:
 - start a screen session
