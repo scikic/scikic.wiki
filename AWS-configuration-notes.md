@@ -91,6 +91,19 @@ Also changed:
 - detach
 - test: http://54.77.57.28:8080/
 
+14) Set up a volume for data
+- Type: General purpose, Size: 20 Gb, Snapshot id: leave blank
+
+15) Attach to our instance
+ (see http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-attaching-volume.html)
+right click on the volume and click attach... etc
+
+lsblk (to get the name of the device)
+sudo mkfs -t ext4 /dev/xvdf
+sudo fdisk /dev/xvdf
+sudo mkdir /mnt/api-data
+sudo mount /dev/xvdf /mnt/api-data/
+
 ##Suggestions
 
 MultiAZ for High Availability
