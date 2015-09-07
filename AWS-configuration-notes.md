@@ -148,3 +148,12 @@ edit sudo nano /etc/apache2/envvars
 
 add the following to make apache use my anaconda install (change to point at where anaconda is...)
 export PATH=/home/ubuntu/anaconda/bin:$PATH
+
+###David's Suggestions
+
+###To do
+1. Finish install script for backend
+2. Configure Volume (and mounting)
+3. Set up a launch configuration for this
+4. Set up the auto scaling group
+5. Set up the load balancer
