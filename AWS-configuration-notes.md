@@ -98,11 +98,11 @@ Also changed:
  (see http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-attaching-volume.html)
 right click on the volume and click attach... etc
 
-lsblk (to get the name of the device)
-sudo mkfs -t ext4 /dev/xvdf
-sudo fdisk /dev/xvdf
-sudo mkdir /mnt/api-data
-sudo mount /dev/xvdf /mnt/api-data/
+    lsblk (to get the name of the device)
+    sudo mkfs -t ext4 /dev/xvdf
+    #sudo fdisk /dev/xvdf  (not sure this is necessary)
+    sudo mkdir /mnt/api-data
+    sudo mount /dev/xvdf /mnt/api-data/
 
 ##Suggestions
 
