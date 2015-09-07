@@ -104,7 +104,11 @@ right click on the volume and click attach... etc
     sudo mkdir /mnt/api-data
     sudo mount /dev/xvdf /mnt/api-data/
 
-##Suggestions
+16) Alter apache configuration to use my anaconda install
+export PATH=/home/ubuntu/anaconda/bin:$PATH
+export NLTK_DATA=/home/ubuntu/api_data/nltk_data
+
+##Suggestions from website
 
 MultiAZ for High Availability
 AWS RDS: AWS manage a relational database for me
