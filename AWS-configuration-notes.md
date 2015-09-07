@@ -171,8 +171,9 @@ export PATH=/home/ubuntu/anaconda/bin:$PATH
 - To set up CloudFormation: Lets us set up the whole thing non-manually.
 
 ###To do
-1. Finish install script for backend
+1. Finish [[install script]] for backend
 2. Configure Volume (and mounting)
 3. Set up a launch configuration for this
 4. Set up the auto scaling group
 5. Set up the load balancer
+
