@@ -150,6 +150,12 @@ add the following to make apache use my anaconda install (change to point at whe
 export PATH=/home/ubuntu/anaconda/bin:$PATH
 
 ###David's Suggestions
+- If front end needs expanding use company "cloud flare" to do session sticky
+- Organise into LoadBalancer -> FrontEnd -> LoadBalancer -> BackEnd
+- In future consider using FLASK for creating an API service
+- Use an S3 bucket for write-only (only from one location too) service
+- Update Instance to update ubuntu, so keep data etc separately
+- To set up CloudFormation: Lets us set up the whole thing non-manually.
 
 ###To do
 1. Finish install script for backend
