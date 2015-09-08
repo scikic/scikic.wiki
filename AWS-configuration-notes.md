@@ -183,6 +183,23 @@ export PATH=/home/ubuntu/anaconda/bin:$PATH
 
 ##Autoscaling Groups 
 https://docs.aws.amazon.com/AutoScaling/latest/DeveloperGuide/GettingStartedTutorial.html
+###First create an AMI
 1. Create AMI from backend volume described above: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html (on the EC2 instance page, select the instance and under actions choose Image->Create Image) Maybe tell it to delete both volumes after use?
 2. Click EC2->Launch Configurations->Create Autoscaling group->Create Launch configuration->My AMIs->Backend
-...
+, etc.
+It will take a while.
+
+###Load Balancer
+The next thing that's needed is the load balancer.
+1. I created it with just HTTP
+2. Used the "production backend" security group
+3. Pointed the ping path at /~ubuntu/scikic/api.cgi
+4. Didn't add any instances or tags
+
+###Launch Configuration
+Once the AMI is available...
+1. make the LC
+
+###Autoscaling Group
+1. Fairly obvious stuff, used west-1b in subnet list
+2. Under advanced details, choose: Receive traffic from Elastic Load Balancer
