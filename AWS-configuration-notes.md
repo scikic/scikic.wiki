@@ -181,3 +181,8 @@ export PATH=/home/ubuntu/anaconda/bin:$PATH
 4. Set up the auto scaling group
 5. Set up the load balancer
 
+##Autoscaling Groups 
+https://docs.aws.amazon.com/AutoScaling/latest/DeveloperGuide/GettingStartedTutorial.html
+1. Create AMI from backend volume described above: http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/creating-an-ami-ebs.html (on the EC2 instance page, select the instance and under actions choose Image->Create Image) Maybe tell it to delete both volumes after use?
+2. Click EC2->Launch Configurations->Create Autoscaling group->Create Launch configuration->My AMIs->Backend
+...
