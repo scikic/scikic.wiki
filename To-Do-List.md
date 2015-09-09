@@ -1,3 +1,17 @@
+# Remaining to do list (extracted from below)
+
+- Add share button <<
+- Page to explain how it works 
+- Add US names data
+- Plain background
+- Ask about TV series
+- Ask about car
+- Hook scikic frontend to API
+
+Note
+
+- Encryption to API can wait, as that's within the AWS system.
+
 # To do list, not yet moved to issue queue
 
 Ethics [for Neil to handle]
@@ -33,11 +47,11 @@ Other changes:
 - Add share button (connect up with facebook, may need new permissions!) [3rd September]
 - Page to explain how it works [8th September?]
 - Build interface to add questions (and answers) [unclear]
-- Mobile support [10th September]
+- Mobile support [done]
 
-Provide Morten with new API documentation [done]
+Write and provide Morten with new API documentation [done]
 Scaleable [ask Morten] [done]
-Start implementing AWS scalability tools [3rd September]
+Start implementing AWS scalability tools [50% done]
 
 Testing
 - Robust [3rd September]
@@ -45,9 +59,6 @@ Testing
 - Quick [8th September]
 In particular:
  - US Census [9th September]
-
-
-Document API [2nd September]
 
 Add a method to return a list of references or citations
 
