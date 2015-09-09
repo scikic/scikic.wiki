@@ -1,14 +1,17 @@
-# Remaining to do list (extracted from below)
+## Remaining to do list (extracted from below)
 
-- Add share button <<
+- Add share button [done]
 - Page to explain how it works 
-- Add US names data
 - Plain background
-- Ask about TV series
-- Ask about car
 - Hook scikic frontend to API
 
-Note
+## Non-critical enhancements
+
+- Add US names data
+- Ask about TV series
+- Ask about car
+
+## Future enhancements
 
 - Encryption to API can wait, as that's within the AWS system.
 
