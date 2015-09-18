@@ -15,6 +15,21 @@
 
 - Encryption to API can wait, as that's within the AWS system.
 
+##Latest Bugs and suggestions to handle
+
+- Add to "How many guns do you own?", “(be honest)”
+- Handle smaller browsers: "The very top of the text on the page doesn’t fit on my screen"
+
+- Regarding permission and data use:
+    - There needs to be more reassurance re what will happen to the personal data - i.e. securely stored, never shared, anonymous(?)
+    - There should be some indication of the use to which this is being put - i.e. purely educational
+
+- Too many questions about movies from the 1980s
+
+- "Can we find a way of making the questioning more discursive, in the way that a psychic would do? More conversational, not a series of open questions?"
+
+
+
 # To do list, not yet moved to issue queue
 
 Ethics [for Neil to handle]
@@ -22,7 +37,7 @@ Ethics [for Neil to handle]
 - Double check ethics: Do we need to go through an ethics committee?
 
 Interface
-- background: plain [3rd September]
+- background: plain [done]
 - make face b&w [done]
 - Make the whole thing opt-in (with a message at the start of the conversation) "I may ask some personal questions, you may choose not to answer some questions or change your mind later." (hack risk?) [done, check with Neil]
 - Add CitizemMe logo (if they want to, ask them) [skip for now]
