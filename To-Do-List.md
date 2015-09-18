@@ -10,6 +10,7 @@
 - Add US names data
 - Ask about TV series
 - Ask about car
+- Add a checklist data input option ("Which of the following movies have you watched?")
 
 ## Future enhancements
 
