@@ -13,64 +13,66 @@ During development I had one running instance (i-fe10d807), with a public IP add
 The following steps will eventually be achieved by running the install config_frontend script [todo]
 
 3) Copy all the files to (and create your) your public_html folder
+
 4) Setup apache to run python:
 
-sudo apt-get install apache2
-sudo a2enmod cgi
-sudo service apache2 restart
+    sudo apt-get install apache2
+    sudo a2enmod cgi
+    sudo service apache2 restart
 
 add:
-<Directory /home/*/public_html>
+    <Directory /home/*/public_html>
         Options ExecCGI
         AddHandler cgi-script .cgi
     </Directory>
 to /etc/apache2/sites-enabled/000-default.conf
 
 and in /etc/apache2/mods-enabled, run:
-sudo ln -s ../mods-available/userdir.load userdir.load
-sudo ln -s ../mods-available/userdir.conf userdir.conf
-sudo service apache2 restart
+    sudo ln -s ../mods-available/userdir.load userdir.load
+    sudo ln -s ../mods-available/userdir.conf userdir.conf
+    sudo service apache2 restart
 
 4.5)
-to do subsitute:
- DocumentRoot /var/www/html
+to do substitute:
+    DocumentRoot /var/www/html
 with
- DocumentRoot /home/ubuntu/public_html
+    DocumentRoot /home/ubuntu/public_html
 
 
 5) Install anaconda
-wget https://3230d63b5fc54e62148e-c95ac804525aac4b6dba79b00b39d1d3.ssl.cf1.rackcdn.com/Anaconda-2.2.0-Linux-x86_64.sh
-sudo bash Anaconda-2.x.x-Linux-x86_64.sh
+    wget https://3230d63b5fc54e62148e-c95ac804525aac4b6dba79b00b39d1d3.ssl.cf1.rackcdn.com/Anaconda-2.2.0-Linux-x86_64.sh
+    sudo bash Anaconda-2.x.x-Linux-x86_64.sh
 
 6) adjust index.cgi so #! points at new anaconda python [should be done now it points to #!/usr/bin/env python]
 
 7) change permission of index.cgi (e.g. 755) [done in repo already]
 
 8) Install various modules.
-conda install -c pymc pymc
-conda install -c https://conda.binstar.org/jjhelmus pyproj
-pip install overpy
-pip install pyshp
-sudo apt-get update
-sudo apt-get install libgeos-dev
-conda install geos
-conda install shapely
+    conda install -c pymc pymc
+    conda install -c https://conda.binstar.org/jjhelmus pyproj
+    pip install overpy
+    pip install pyshp
+    sudo apt-get update
+    sudo apt-get install libgeos-dev
+    conda install geos
+    conda install shapely
 
 9) Create a folder (outside webroot) for your scikic data. Alter config.py to point to it.
 
 10) Start setting up the databases etc.
 go to the webroot. Run:
-python setup.py
+    python setup.py
 
 11) Make database files and folder writable for apache:
-chmod 777 ~/scikic_data
-chmod 666 ~/scikic_data/*.db
+    chmod 777 ~/scikic_data
+    chmod 666 ~/scikic_data/*.db
 
 12) Setup ssh,
-sudo a2enmod ssl
-sudo a2ensite default-ssl
-sudo service apache2 restart
-modified default-ssl.conf in /etc/apache2/sites-enabled, with:
+    sudo a2enmod ssl
+    sudo a2ensite default-ssl
+    sudo service apache2 restart
+
+modify default-ssl.conf in /etc/apache2/sites-enabled, with:
                         ##Mike's change to make cgi work for ssl
                     <Directory /home/*/public_html>
                         Options ExecCGI
@@ -78,7 +80,7 @@ modified default-ssl.conf in /etc/apache2/sites-enabled, with:
                     </Directory>
 inside the <VirtualHost> section.
 
-Also changed:
+Also change:
                 SSLCertificateFile      /etc/ssl/certs/scikic_org.crt
                 SSLCertificateKeyFile /etc/ssl/private/scikic_org.key
 
@@ -105,8 +107,8 @@ right click on the volume and click attach... etc
     sudo mount /dev/xvdf /mnt/api-data/
 
 16) Alter apache configuration to use my anaconda install
-export PATH=/home/ubuntu/anaconda/bin:$PATH
-export NLTK_DATA=/home/ubuntu/api_data/nltk_data
+    export PATH=/home/ubuntu/anaconda/bin:$PATH
+    export NLTK_DATA=/home/ubuntu/api_data/nltk_data
 
 ##Suggestions from website
 
