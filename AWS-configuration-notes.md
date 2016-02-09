@@ -205,3 +205,13 @@ Once the AMI is available...
 ### Autoscaling Group
 1. Fairly obvious stuff, used west-1b in subnet list
 2. Under advanced details, choose: Receive traffic from Elastic Load Balancer
+
+## FLASK
+
+## letsencrypt
+
+Had [this problem](https://github.com/letsencrypt/letsencrypt/issues/2108).
+
+Deleted `~/.local/share/letsencrypt/`
+
+Needed to set the ServerName in `/etc/apache2/sites-enabled/000-default.conf`
