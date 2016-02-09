@@ -1,18 +1,15 @@
-#Introduction/History
-
-During development I had one running instance (i-fe10d807), with a public IP address 54.77.57.28. On this instance ran both the scikic frontend and the inference engine (API).
-
-#Setting up image for the front end and inference API:
+# Setting up image for the front end and inference API:
 
 1) Create instance
-- Ubuntu Server 14.04 LTS (HVM), SSD Volume Type - ami-47a23a30 (64 bit)
+- Ubuntu Server `14.04 LTS (HVM)`, SSD Volume Type - `ami-47a23a30` (64 bit)
 - Change security group to "production front end" (! You can only change the security group at this stage !)
-- server type: t2.micro
+- server type: `t2.micro`
 
-2) edit .ssh/config on local machine so you have access (via public key encryption)
-The following steps will eventually be achieved by running the install config_frontend script [todo]
+2) edit `.ssh/config` on local machine so you have access (via public key encryption)
 
-3) Copy all the files to (and create your) your public_html folder
+The following steps will eventually be achieved by running the install `config_frontend` script [todo]
+
+3) Copy all the files to (and create your) your `public_html` folder
 
 4) Setup apache to run python:
 
